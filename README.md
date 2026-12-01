@@ -22,21 +22,23 @@ This version adds a private content dashboard and a small Node.js backend.
 9. Open the public website at http://localhost:3000 and the admin dashboard at http://localhost:3000/admin.
 10. Sign in with username `admin` and the password you set in `.env`.
 
-## Publish the full site on Render
-GitHub Pages serves static files only, so its copy of the site cannot run the admin login, API, or uploads. The `render.yaml` Blueprint publishes the Node.js app and its admin dashboard together, with a persistent disk for edited content and uploaded media.
+## Publish the full site for free
+GitHub Pages serves static files only. The `render.yaml` Blueprint runs the Node.js website and admin on Render Free, while Supabase Free stores content and uploads persistently. Render's free service may sleep when idle, so the first visit after inactivity can take longer.
 
-1. In Render, choose **New → Blueprint** and connect `maximumgold314-stack/Lord-_Qaliba` on the `main` branch.
-2. Apply the detected `render.yaml` configuration. It uses a paid Starter web service and a 1 GB persistent disk so admin changes survive restarts and deployments.
-3. Set a strong, unique `ADMIN_PASSWORD` when prompted. Render generates `SESSION_SECRET`; neither secret should be committed to the repository.
-4. After the first deploy succeeds, open the Render service URL. The public website is at `/` and the admin dashboard is at `/admin`.
+1. Create a Supabase project on its free plan.
+2. In Supabase **SQL Editor**, run the schema in [`supabase/schema.sql`](./supabase/schema.sql).
+3. In Render, choose **New → Blueprint** and connect `maximumgold314-stack/Lord-_Qaliba` on the `main` branch.
+4. When prompted, set a unique `ADMIN_PASSWORD`, and provide the Supabase project URL and server-only service role key. Render generates `SESSION_SECRET`. Never put the service role key in frontend code or commit it.
+5. Apply the Blueprint and wait for the deployment. The first startup creates a public `site-uploads` bucket and imports the current site content and media to Supabase.
+6. Open the Render service URL. The website is at `/`; the admin dashboard is at `/admin`.
 
-On its first startup, the service copies the existing site content and uploaded media to the persistent disk. The GitHub Pages URL remains a static copy; use the Render URL for the functional admin dashboard.
+The GitHub Pages URL remains a static copy; use the Render URL for the working backend and admin. Supabase's free tier has storage and usage limits that may change.
 
 ## Important publishing note
 Adding social links lets visitors open the artist's profiles and lets you prepare posts. This starter does NOT automatically publish one upload to every social network. Each platform has its own API rules, developer app approval, permissions and tokens. Instagram, TikTok, Facebook, YouTube and X have different publishing requirements. Never paste social passwords into this website. A later integration phase can add official API connections where the artist's account and platform approvals permit it.
 
 ## Storage and backups
-Locally, uploaded files are stored in `uploads/` and editable website content in `data/content.json`. The Render Blueprint stores both under `/var/data` on its persistent disk. Back up these files regularly. Production requires `ADMIN_PASSWORD` and `SESSION_SECRET`; the server refuses to start if either is missing.
+Without Supabase settings, local uploads are stored in `uploads/` and content in `data/content.json`. When Supabase is configured, content is stored in the `site_content` table and uploaded media in the `site-uploads` Storage bucket. Back up both regularly. Production requires `ADMIN_PASSWORD`, `SESSION_SECRET`, `SUPABASE_URL`, and `SUPABASE_SERVICE_ROLE_KEY`; the server refuses to start if any are missing.
 
 ## Existing social channels
 - Lord Qaliba: https://www.youtube.com/@lordqaliba9433
