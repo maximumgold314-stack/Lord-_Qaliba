@@ -1,0 +1,25 @@
+# Static HTML/CSS/JS site (public/) with a small Express backend (server.js).
+# There is no build step: Netlify installs the npm dependencies, serves public/
+# from the CDN, and runs server.js as a Netlify Server for the remaining paths
+# (/api/*, /admin, /admin.css, /admin.js and /uploads/*).
+[build]
+  publish = "public"
+
+[build.environment]
+  # Netlify Server requires Node.js 24+.
+  NODE_VERSION = "24"
+
+[server]
+  # netlify/server/index.mjs loads server.js at runtime, so server.js, its
+  # dependencies and every file it reads are listed here explicitly.
+  includedFiles = [
+    "server.js",
+    "package.json",
+    "node_modules/**",
+    "admin.html",
+    "admin.css",
+    "admin.js",
+    "data/**",
+    "uploads/**",
+    "public/**",
+  ]
