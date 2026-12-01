@@ -22,21 +22,11 @@ This version adds a private content dashboard and a small Node.js backend.
 9. Open the public website at http://localhost:3000 and the admin dashboard at http://localhost:3000/admin.
 10. Sign in with username `admin` and the password you set in `.env`.
 
-## Publish the full site on Render
-GitHub Pages serves static files only, so its copy of the site cannot run the admin login, API, or uploads. The `render.yaml` Blueprint publishes the Node.js app and its admin dashboard together, with a persistent disk for edited content and uploaded media.
-
-1. In Render, choose **New → Blueprint** and connect `maximumgold314-stack/Lord-_Qaliba` on the `main` branch.
-2. Apply the detected `render.yaml` configuration. It uses a paid Starter web service and a 1 GB persistent disk so admin changes survive restarts and deployments.
-3. Set a strong, unique `ADMIN_PASSWORD` when prompted. Render generates `SESSION_SECRET`; neither secret should be committed to the repository.
-4. After the first deploy succeeds, open the Render service URL. The public website is at `/` and the admin dashboard is at `/admin`.
-
-On its first startup, the service copies the existing site content and uploaded media to the persistent disk. The GitHub Pages URL remains a static copy; use the Render URL for the functional admin dashboard.
-
 ## Important publishing note
 Adding social links lets visitors open the artist's profiles and lets you prepare posts. This starter does NOT automatically publish one upload to every social network. Each platform has its own API rules, developer app approval, permissions and tokens. Instagram, TikTok, Facebook, YouTube and X have different publishing requirements. Never paste social passwords into this website. A later integration phase can add official API connections where the artist's account and platform approvals permit it.
 
 ## Storage and backups
-Locally, uploaded files are stored in `uploads/` and editable website content in `data/content.json`. The Render Blueprint stores both under `/var/data` on its persistent disk. Back up these files regularly. Production requires `ADMIN_PASSWORD` and `SESSION_SECRET`; the server refuses to start if either is missing.
+Uploaded files are stored in `uploads/`; editable website content is stored in `data/content.json`. Back up both folders regularly. This starter uses local file storage and is suitable for local testing. Before making it public on the internet, deploy behind HTTPS, use a persistent session store, add CSRF protection, set secure secrets, restrict upload size/types as needed, and use persistent cloud storage for uploads.
 
 ## Existing social channels
 - Lord Qaliba: https://www.youtube.com/@lordqaliba9433
