@@ -21,7 +21,10 @@ if (!fs.existsSync(DB_FILE)) fs.writeFileSync(DB_FILE, JSON.stringify({bio:"",lo
 const readData = () => JSON.parse(fs.readFileSync(DB_FILE, "utf8"));
 const writeData = data => fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));
 const adminUser = process.env.ADMIN_USERNAME || "admin";
-const adminPass = process.env.ADMIN_PASSWORD || "ChangeThisPassword123!";
+const adminPass = process.env.ADMIN_PASSWORD;
+if (!adminPass || adminPass === "replace-with-a-unique-password") {
+  throw new Error("Set a unique ADMIN_PASSWORD before starting the website.");
+}
 const passHash = bcrypt.hashSync(adminPass, 12);
 
 app.use(helmet({contentSecurityPolicy:false}));
