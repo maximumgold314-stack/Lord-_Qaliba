@@ -97,8 +97,13 @@ app.delete("/api/admin/gallery/:id",signedIn,(req,res)=>{
 });
 app.post("/api/admin/releases",signedIn,(req,res)=>{
  const {title,description,releaseUrl,artworkUrl,postText}=req.body||{};
- if(!title || !releaseUrl)return res.status(400).json({error:"A song title and listening link are required."});
- const d=readData(); const release={id:Date.now().toString(),title:String(title).slice(0,160),description:String(description||"").slice(0,2000),releaseUrl:String(releaseUrl).slice(0,1000),artworkUrl:String(artworkUrl||"").slice(0,1000),postText:String(postText||"").slice(0,3000),createdAt:new Date().toISOString()};
+ const allowedPlatforms=["audiomack","spotify","appleMusic","youtubeMusic","youtube"];
+ const submitted=req.body && req.body.platformLinks && typeof req.body.platformLinks==="object" ? req.body.platformLinks : {};
+ const platformLinks={};
+ for(const key of allowedPlatforms){const value=submitted[key];if(typeof value==="string" && value.trim())platformLinks[key]=value.trim().slice(0,1000);}
+ if(!title || Object.keys(platformLinks).length===0 && !(typeof releaseUrl==="string" && releaseUrl.trim()))return res.status(400).json({error:"A song title and at least one direct streaming link are required."});
+ if(Object.keys(platformLinks).length===0 && releaseUrl)platformLinks.audiomack=String(releaseUrl).trim().slice(0,1000);
+ const d=readData(); const release={id:Date.now().toString(),title:String(title).slice(0,160),description:String(description||"").slice(0,2000),releaseUrl:String(releaseUrl||Object.values(platformLinks)[0]).slice(0,1000),platformLinks,artworkUrl:String(artworkUrl||"").slice(0,1000),postText:String(postText||"").slice(0,3000),createdAt:new Date().toISOString()};
  d.releases.unshift(release);writeData(d);res.json({ok:true,release});
 });
 app.delete("/api/admin/releases/:id",signedIn,(req,res)=>{
