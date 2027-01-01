@@ -22,6 +22,9 @@ This version adds a private content dashboard and a small Node.js backend.
 9. Open the public website at http://localhost:3000 and the admin dashboard at http://localhost:3000/admin.
 10. Sign in with username `admin` and the password you set in `.env`.
 
+## Deploying on Netlify
+The `.env` file is only for running the site on your own computer and is never uploaded. On Netlify, `ADMIN_PASSWORD` must be set as an environment variable for the project (available to Functions). Without it the server stops at startup and the deploy fails with "Set a unique ADMIN_PASSWORD before starting the website." Redeploy after changing it.
+
 ## Important publishing note
 Adding social links lets visitors open the artist's profiles and lets you prepare posts. This starter does NOT automatically publish one upload to every social network. Each platform has its own API rules, developer app approval, permissions and tokens. Instagram, TikTok, Facebook, YouTube and X have different publishing requirements. Never paste social passwords into this website. A later integration phase can add official API connections where the artist's account and platform approvals permit it.
 
